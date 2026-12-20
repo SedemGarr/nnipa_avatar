@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<path d="M248 468Q300 502 352 468" fill="none" stroke="#6B4226" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="258" cy="474" rx="10" ry="14" fill="#F4EBD7" stroke="#000000" stroke-width="5"/><path d="M258 468V480" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="279" cy="483" rx="10" ry="14" fill="#F4EBD7" stroke="#000000" stroke-width="5"/><path d="M279 477V489" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="300" cy="486" rx="10" ry="14" fill="#F4EBD7" stroke="#000000" stroke-width="5"/><path d="M300 480V492" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="321" cy="483" rx="10" ry="14" fill="#F4EBD7" stroke="#000000" stroke-width="5"/><path d="M321 477V489" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="342" cy="474" rx="10" ry="14" fill="#F4EBD7" stroke="#000000" stroke-width="5"/><path d="M342 468V480" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<path d="M232 160C210 60 250 14 300 14S390 60 368 160Z" fill="#000000" stroke="#000000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 60Q300 38 360 60" fill="none" stroke="#F2B21B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M238 90Q300 68 362 90" fill="none" stroke="#F2B21B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236 120Q300 98 364 120" fill="none" stroke="#F2B21B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="24" r="13" fill="#F2B21B" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="184" cy="312" rx="20" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="416" cy="312" rx="20" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 290C186 200 232 150 300 150S414 200 414 290C414 390 366 450 300 450S186 390 186 290Z" fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 290C172 180 226 134 300 134S428 180 416 290C410 250 396 226 376 214Q300 190 224 214C204 226 190 250 184 290Z" fill="#000000" />
+<path d="M196 222Q300 156 404 222" fill="none" stroke="#F2B21B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="218" cy="206" r="13" fill="#F2B21B" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="258" cy="188" r="13" fill="#F2B21B" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="182" r="13" fill="#F2B21B" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="342" cy="188" r="13" fill="#F2B21B" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="382" cy="206" r="13" fill="#F2B21B" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M258 200V222" fill="none" stroke="#F2B21B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 194V216" fill="none" stroke="#F2B21B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 200V222" fill="none" stroke="#F2B21B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

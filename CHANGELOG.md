@@ -1,0 +1,9 @@
+## 0.1.0
+
+- First release: customisable, Ghana-inspired avatars for Flutter games.
+- 233 traditional and modern Ghanaian parts (76 heads, 42 faces, 21 kinds of facial hair, 37 accessories and 57 outfits) and 54 poses. Every outfit comes full length and in a wheelchair, and the close-up and full body always wear the same clothes.
+- `AvatarLook`: a look is saved as a short versioned string (`code`, `parse`, `from`, `isCode`). Parts have no limit on their options, new kinds of choice can be added without a new version, and reading never throws.
+- Widgets: `NnipaSticker`, `NnipaCard`, `NnipaFigure`, `NnipaBust`, `NnipaPortrait`, `NnipaAvatar`, `NnipaCutout` and `NnipaCapture`, and `NnipaStudio`, a themeable editor with shuffle, undo, saved looks and unlockable items.
+- Movement: `NnipaCard(move:)` and `NnipaMover` breathe, blink, smile, hop, droop and dance (`AvatarMove`), and stand still when the device turns animations off.
+- `AvatarStyle`: shuffles can lean feminine or masculine. Any part can still be chosen with any other.
+- Shuffles avoid parts that draw badly together (`AvatarLook.clashes`), and leave most looks without facial hair or an accessory.

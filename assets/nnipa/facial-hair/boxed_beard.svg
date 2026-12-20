@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<path fill-rule="evenodd" d="M192 320C196 420 240 468 300 468S404 420 408 320C396 352 376 360 350 358Q300 350 250 358C224 360 204 352 192 320ZM246 372H354Q346 432 300 432T246 372Z" fill="#000000"/>
+<path d="M242 376Q270 354 300 364Q330 354 358 376Q330 380 300 374Q270 380 242 376Z" fill="#000000" />
+<path d="M210 356Q220 420 260 446" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3"/>
+</svg>

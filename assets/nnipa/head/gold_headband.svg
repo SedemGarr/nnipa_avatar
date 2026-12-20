@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<circle cx="300" cy="146" r="96" fill="#000000" /><circle cx="396" cy="146" r="26" fill="#000000" /><circle cx="388.7" cy="182.7" r="26" fill="#000000" /><circle cx="367.9" cy="213.9" r="26" fill="#000000" /><circle cx="336.7" cy="234.7" r="26" fill="#000000" /><circle cx="300" cy="242" r="26" fill="#000000" /><circle cx="263.3" cy="234.7" r="26" fill="#000000" /><circle cx="232.1" cy="213.9" r="26" fill="#000000" /><circle cx="211.3" cy="182.7" r="26" fill="#000000" /><circle cx="204" cy="146" r="26" fill="#000000" /><circle cx="211.3" cy="109.3" r="26" fill="#000000" /><circle cx="232.1" cy="78.1" r="26" fill="#000000" /><circle cx="263.3" cy="57.3" r="26" fill="#000000" /><circle cx="300" cy="50" r="26" fill="#000000" /><circle cx="336.7" cy="57.3" r="26" fill="#000000" /><circle cx="367.9" cy="78.1" r="26" fill="#000000" /><circle cx="388.7" cy="109.3" r="26" fill="#000000" />
+<ellipse cx="184" cy="312" rx="20" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="416" cy="312" rx="20" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 290C186 200 232 150 300 150S414 200 414 290C414 390 366 450 300 450S186 390 186 290Z" fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 290C172 180 226 134 300 134S428 180 416 290C410 250 396 226 376 214Q300 190 224 214C204 226 190 250 184 290Z" fill="#000000" />
+<path d="M188 238Q300 160 412 238" fill="none" stroke="#000000" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 238Q300 160 412 238" fill="none" stroke="#2A2140" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 209L219 226L206 243L193 226Z" fill="#F2B21B"/>
+<path d="M252 189L265 206L252 223L239 206Z" fill="#F2B21B"/>
+<path d="M348 189L361 206L348 223L335 206Z" fill="#F2B21B"/>
+<path d="M394 209L407 226L394 243L381 226Z" fill="#F2B21B"/>
+<circle cx="300" cy="196" r="22" fill="#F2B21B" stroke="#000000" stroke-width="5"/>
+<circle cx="300" cy="196" r="9" fill="#C8242B" />
+</svg>

@@ -408,8 +408,10 @@ class AvatarLook {
   /// A random look, keeping [keep] parts and never picking locked items.
   ///
   /// Most looks have no facial hair or accessory, and most poses are plain
-  /// ones. Keeping the pose keeps its clothes, and the other way round. A [style] leaves out the parts that belong
-  /// to the other one, and makes sure the hair, clothes or beard are its own.
+  /// ones. The pen is always black, unless it's kept. Keeping the pose keeps
+  /// its clothes, and the other way round. A [style] leaves out the parts that
+  /// belong to the other one, and makes sure the hair, clothes or beard are its
+  /// own.
   AvatarLook shuffled(
     Random rng, {
     Set<AvatarPart> keep = const {},
@@ -489,6 +491,13 @@ class AvatarLook {
       newFacialHair = 0;
     }
 
+    // Shuffles once drew a pen colour too. Its turn is still taken, so a seed
+    // gives the same look as before, in black.
+    int pickInk() {
+      final picked = pick(AvatarPart.ink, ink, inks.length);
+      return keep.contains(AvatarPart.ink) ? picked : 0;
+    }
+
     final look = AvatarLook(
       head: newHead,
       face: pick(AvatarPart.face, face, Face.atoms.length),
@@ -499,7 +508,7 @@ class AvatarLook {
         Accessories.atoms.length,
       ),
       skin: pick(AvatarPart.skin, skin, skinTones.length),
-      ink: pick(AvatarPart.ink, ink, inks.length),
+      ink: pickInk(),
       outfit: newOutfit,
       pose: newPose,
       background: pick(AvatarPart.background, background, backgrounds),

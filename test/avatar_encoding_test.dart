@@ -290,6 +290,19 @@ void main() {
     });
   });
 
+  test('a shuffle draws in black, unless the pen is kept', () {
+    final blue = _base.copyWith(ink: 1);
+    for (final style in AvatarStyle.values) {
+      for (var i = 0; i < 200; i++) {
+        expect(blue.shuffled(Random(i), style: style).ink, 0);
+        expect(
+          blue.shuffled(Random(i), style: style, keep: {AvatarPart.ink}).ink,
+          1,
+        );
+      }
+    }
+  });
+
   test('"pick for me" skips locked outfits', () {
     AvatarUnlocks.configure(const AvatarUnlockRules(outfits: {'tee': 1}));
     addTearDown(() => AvatarUnlocks.configure(AvatarUnlockRules.none));

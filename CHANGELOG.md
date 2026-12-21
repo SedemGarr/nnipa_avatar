@@ -1,3 +1,7 @@
+## 0.1.2
+
+- Shuffled avatars are always drawn in black, unless the pen colour is kept. Players can still choose another, and a seed gives the same avatar as before apart from the pen.
+
 ## 0.1.1
 
 - Fixed `AvatarLook.from` throwing on the web for numbers saved by open_peeps_avatar.

@@ -292,7 +292,8 @@ export class AvatarLook {
 
   /**
    * A random look. Most have no facial hair or accessory, and most poses are
-   * plain ones. Keeping the pose keeps its clothes, and the other way round.
+   * plain ones. The pen is always black, unless it's kept. Keeping the pose
+   * keeps its clothes, and the other way round.
    */
   shuffled(options: ShuffleOptions = {}): AvatarLook {
     // The order of the draws matters: it's what makes a seed give the same
@@ -339,6 +340,13 @@ export class AvatarLook {
     // Players can pair these, but a shuffle shouldn't.
     if (!keep.has('facialHair') && isHijab(head)) facialHair = 0;
 
+    // Shuffles once drew a pen colour too. Its turn is still taken, so a seed
+    // gives the same look as before, in black.
+    const pickInk = () => {
+      const picked = pick('ink');
+      return keep.has('ink') ? picked : 0;
+    };
+
     let look = new AvatarLook({
       head,
       facialHair,
@@ -347,7 +355,7 @@ export class AvatarLook {
       face: pick('face'),
       accessory: pickOptional('accessory'),
       skin: pick('skin'),
-      ink: pick('ink'),
+      ink: pickInk(),
       background: pick('background'),
       pattern: pick('pattern'),
     });

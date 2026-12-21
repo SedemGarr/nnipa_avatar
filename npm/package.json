@@ -1,0 +1,53 @@
+{
+  "name": "nnipa-avatar",
+  "version": "0.1.0",
+  "description": "Customisable, Ghana-inspired avatars as SVG, with short versioned codes shared with the nnipa_avatar Flutter package.",
+  "keywords": [
+    "avatar",
+    "avatar-generator",
+    "svg",
+    "ghana",
+    "game"
+  ],
+  "license": "MIT",
+  "author": "Wayyy Out Games",
+  "homepage": "https://github.com/SedemGarr/nnipa_avatar/tree/main/npm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SedemGarr/nnipa_avatar.git",
+    "directory": "npm"
+  },
+  "bugs": {
+    "url": "https://github.com/SedemGarr/nnipa_avatar/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sync": {
+      "types": "./dist/sync.d.ts",
+      "default": "./dist/sync.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "npm run build && node --test",
+    "prepack": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

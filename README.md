@@ -28,12 +28,8 @@ The kente, wax print and fugu patterns are generic designs in the style of each 
 
 ## Use
 
-Not on pub.dev yet, so depend on it by path:
-
-```yaml
-dependencies:
-  nnipa_avatar:
-    path: ../nnipa_avatar
+```sh
+flutter pub add nnipa_avatar
 ```
 
 ```dart
@@ -73,6 +69,10 @@ To steer a shuffle, pass `style: AvatarStyle.feminine` or `.masculine` to `shuff
 
 Colours come from the `ColorScheme` unless you add a `NnipaTheme` to `ThemeData.extensions`. To lock items behind badges, call `AvatarUnlocks.configure(...)` once at startup and pass the studio `earned`.
 
+## On the web
+
+[`npm/`](https://github.com/SedemGarr/nnipa_avatar/tree/main/npm) is the same avatars as an npm package, drawn as SVG. A code draws the same avatar in both.
+
 ## Adding art
 
 1. Draw the SVG on the shared template:
@@ -88,7 +88,8 @@ Colours come from the `ColorScheme` unless you add a `NnipaTheme` to `ThemeData.
 3. Save it in `assets/nnipa/<part>/` with a `snake_case` name.
 4. Add it to the **end** of its list in `lib/src/atoms/`. Once codes are being stored, never reorder or remove items.
    Give an outfit and its full-length pose the same name, and draw it in the wheelchair too (`tool/draw_chair.py`). A pose in an outfit of another name goes in `_wearing` in `avatar_look.dart`. An outfit can also go without a pose of its own: draw it standing under its own name in `pose/standing/` (`figure()` does) and it is shown there when the pose is picked for you.
-5. Run `flutter test`, which checks that the lists, files and canvas sizes agree.
+5. Run `flutter test --update-goldens test/npm_fixtures_test.dart`, which tells the npm package about the new part.
+6. Run `flutter test`, which checks that the lists, files and canvas sizes agree, and `npm test` in `npm/`. Release both packages together, so codes with the new part draw the same everywhere.
 
 The current art is generated: `python tool/draw_chair.py .` redraws all of it, overwriting any edits made to those SVGs by hand. Change the scripts in `tool/`, or stop running them for parts you take over.
 

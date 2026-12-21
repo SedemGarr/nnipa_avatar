@@ -1,0 +1,7 @@
+node_modules/
+dist/
+src/generated/
+*.tgz
+# Copied from the repository root by the build.
+/LICENSE
+/NOTICE

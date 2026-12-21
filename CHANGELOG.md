@@ -1,3 +1,7 @@
+## 0.1.1
+
+- Fixed `AvatarLook.from` throwing on the web for numbers saved by open_peeps_avatar.
+
 ## 0.1.0
 
 - First release: customisable, Ghana-inspired avatars for Flutter games.

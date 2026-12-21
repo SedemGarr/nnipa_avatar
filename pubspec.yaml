@@ -1,6 +1,6 @@
 name: nnipa_avatar
 description: Customisable, Ghana-inspired avatars for Flutter games, with short versioned codes, full-body poses, animation and a themeable avatar editor.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/SedemGarr/nnipa_avatar
 issue_tracker: https://github.com/SedemGarr/nnipa_avatar/issues
 topics:

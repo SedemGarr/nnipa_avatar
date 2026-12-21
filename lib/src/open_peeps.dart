@@ -118,8 +118,9 @@ abstract final class OpenPeeps {
   /// What open_peeps_avatar draws for [code], as a nnipa.
   static AvatarLook look(int code) {
     final v = code < 0 ? 0 : code % codes;
-    final peep = v % (1 << 32);
-    var rest = v ~/ (1 << 32);
+    // Not `1 << 32`, which is 0 on the web.
+    final peep = v % 0x100000000;
+    var rest = v ~/ 0x100000000;
     int take(int slots) {
       final i = rest % slots;
       rest ~/= slots;

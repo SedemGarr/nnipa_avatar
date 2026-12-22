@@ -349,5 +349,11 @@ class Body {
       imageWidth: 800,
       imageHeight: 640,
     ),
+    NnipaAtom(
+      name: 'judge_robe',
+      directoryName: 'body',
+      imageWidth: 800,
+      imageHeight: 640,
+    ),
   ];
 }

@@ -315,6 +315,11 @@ class AvatarLook {
     'reading': 'polo',
     'drummer': 'fugu',
     'kente_seated': 'kente_cloth',
+    'selfie': 'ankara_bomber',
+    'clippers': 'leather_jacket',
+    'cedi_fan': 'yellow_jersey',
+    'cracked_phone': 'hoodie',
+    'pointer': 'purple_kaba',
   };
 
   /// The wheelchair is drawn in every outfit, so a change of clothes never
@@ -338,20 +343,24 @@ class AvatarLook {
     return worn > 0 ? worn : outfit;
   }
 
-  /// Outfits picked "for you" come only from the free ones.
+  /// Outfits picked "for you" come only from the free ones, and never a
+  /// costume (see [notShuffled]).
   NnipaAtom get outfitAtom {
     if (wornOutfit > 0) return Body.atoms[wornOutfit - 1];
     final free = [
       for (var i = 0; i < Body.atoms.length; i++)
-        if (AvatarUnlocks.outfit(i + 1) == null) Body.atoms[i],
+        if (AvatarUnlocks.outfit(i + 1) == null &&
+            _shuffles(AvatarPart.outfit, i + 1))
+          Body.atoms[i],
     ];
     return free[(head * 7 + face * 3 + facialHair) % free.length];
   }
 
-  /// The pose options (1-based) that come dressed in outfit option [outfit].
+  /// The pose options (1-based) that come dressed in outfit option [outfit],
+  /// leaving out costumes (see [notShuffled]).
   static List<int> _posesWearing(int outfit) => [
     for (var i = 1; i <= Pose.atoms.length; i++)
-      if (outfitWornBy(i) == outfit) i,
+      if (outfitWornBy(i) == outfit && _shuffles(AvatarPart.pose, i)) i,
   ];
 
   /// A pose picked "for you" is one in the same clothes, free if there is one.
@@ -405,6 +414,23 @@ class AvatarLook {
     pattern: pattern ?? this.pattern,
   );
 
+  /// Parts a shuffle never draws: costumes, picked on purpose. They are last
+  /// in their lists, so leaving them out keeps every seed's look as it was.
+  static const Map<AvatarPart, Set<String>> notShuffled = {
+    AvatarPart.outfit: {'judge_robe'},
+    AvatarPart.pose: {
+      'judge_robe',
+      'selfie',
+      'clippers',
+      'cedi_fan',
+      'cracked_phone',
+      'pointer',
+    },
+  };
+
+  static bool _shuffles(AvatarPart part, int i) =>
+      !(notShuffled[part]?.contains(part.atomAt(i)?.name) ?? false);
+
   /// A random look, keeping [keep] parts and never picking locked items.
   ///
   /// Most looks have no facial hair or accessory, and most poses are plain
@@ -422,7 +448,9 @@ class AvatarLook {
       if (keep.contains(part)) return current;
       final unlocked = [
         for (var i = from; i < count; i++)
-          if (AvatarUnlocks.isUnlocked(part, i, earnedBadges)) i,
+          if (AvatarUnlocks.isUnlocked(part, i, earnedBadges) &&
+              _shuffles(part, i))
+            i,
       ];
       final styled = [
         for (final i in unlocked)

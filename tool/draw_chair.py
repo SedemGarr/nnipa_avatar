@@ -53,6 +53,7 @@ dressed('fugu', FG, embroidery(400, 138), trousers_(BLUE), sdl, True)
 gown('kaftan', '#2F7563', F_KAFTAN, sdl)
 gown('jalabiya', WHITE, band(GOLD, 8) + line('M400 190V420', GOLD, 8) + buttons((240, 290, 340, 390), GOLD), sdl, 74)
 gown('graduation_gown', '#23213A', STOLE, sho, 80)
+gown('judge_robe', ROBE, JUDGE, sho, 80)
 
 # Cloths worn over one shoulder.
 def cloth(name, f, tf, tf2):

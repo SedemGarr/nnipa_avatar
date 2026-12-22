@@ -78,6 +78,10 @@ Map<String, Object?> _data() {
             key.name: value.toList(),
         },
     },
+    'notShuffled': {
+      for (final MapEntry(:key, :value) in AvatarLook.notShuffled.entries)
+        key.name: value.toList(),
+    },
     'outfitWornBy': [
       for (var i = 0; i <= Pose.atoms.length; i++) AvatarLook.outfitWornBy(i),
     ],

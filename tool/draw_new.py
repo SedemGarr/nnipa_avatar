@@ -154,3 +154,55 @@ NEW = {
     'accessories': ['aviators', 'reading_chain', 'monocle', 'nose_stud', 'ear_cuffs', 'cross_necklace', 'tasbih', 'whistle', 'neck_tie', 'wool_scarf', 'adinkra_pendant'],
     'body': ['plaid_shirt', 'sweater_vest', 'tie_dye_tee', 'office_shirt', 'kente_blazer', 'boiler_suit', 'rain_jacket', 'zip_hoodie', 'music_tee', 'white_suit', 'college_sweater', 'ankara_blazer', 'smock_kaba', 'kente_slip'],
 }
+
+# A judge's robe: black, with the white collar and bands of Ghana's courts,
+# and a gavel raised for order when standing.
+ROBE = '#1B1A24'
+FACINGS = line('M370 190L364 654', '#33313F', 22) + line('M430 190L436 654', '#33313F', 22)
+BANDS = band(WHITE, 10) + path('M383 178H398V292H383Z', WHITE, THIN) + path('M402 178H417V292H402Z', WHITE, THIN)
+JUDGE = CF + FACINGS + BANDS
+bust('judge_robe', ROBE, JUDGE, arms=ARMS.replace(INK, '#4A4766'))
+GAVEL = (line('M300 96L170 72', INK, 30) + line('M300 96L170 72', BROWN, 16)
+         + f'<rect x="120" y="22" width="60" height="104" rx="14" transform="rotate(-10 150 74)" fill="{BROWN}" {L}/>'
+         + line('M124 52L178 43', GOLD, 9) + line('M132 102L186 93', GOLD, 9))
+figure('judge_robe', legs(LEG, 'M566 640L576 1206', BLACKISH), shoe(424, 1280, -1), shoe(576, 1280, 1), neck(500), arm(UP, ROBE, w=80), path(GOWN(230, 1090), ROBE), shift(JUDGE), arm(flip(DOWN), ROBE, w=80), GAVEL)
+NEW['body'].append('judge_robe')
+
+# Poses with something in hand. Each wears one outfit (`_wearing` in
+# avatar_look.dart) and, like the robe, is never shuffled.
+RAISED = 'M350 208Q232 320 222 262Q214 190 236 96'  # UP, hand about (246, 53)
+LJ = (path('M350 126L400 196L450 126L462 654H392Z', WHITE, THIN) + path('M344 124L300 226L344 240L392 400L370 220Z', '#4A4659') + path('M456 124L500 226L456 240L424 360L432 220Z', '#4A4659')
+      + line('M300 330L350 350', SILVER, 8) + line('M500 420L546 400', SILVER, 8))
+BOMBER = band('#E84C88', 24) + line('M400 190V654', INK, 12) + line('M400 190V654', GOLD, 5)
+JERSEY = band(GREEN, 12) + star(400, 300, 50) + line('M250 420H550', GREEN, 20) + line('M250 452H550', RED, 14)
+
+# A selfie, phone up.
+SELFIE = (f'<rect x="216" y="8" width="62" height="104" rx="12" transform="rotate(-8 247 60)" fill="{BLACKISH}" {L}/>'
+          + f'<rect x="226" y="20" width="42" height="74" rx="6" transform="rotate(-8 247 60)" fill="#F6B9D0"/>'
+          + circ(247, 101, 5, SILVER, f'transform="rotate(-8 247 60)"'))
+figure('selfie', legs(LEG, OUT, BLACKISH), sneaker(424, 1286, -1, PINK), sneaker(630, 1286, 1, PINK), neck(500), arm(RAISED, '#E84C88'), top(area(fans), BOMBER), arm(flip(POCKET), '#E84C88'), SELFIE)
+
+# Barber's clippers, held up.
+CLIPPERS = (f'<rect x="222" y="22" width="50" height="104" rx="20" transform="rotate(-8 247 74)" fill="{SILVER}" {L}/>'
+            + f'<rect x="218" y="10" width="58" height="20" rx="4" transform="rotate(-8 247 74)" fill="{INK}"/>'
+            + line('M236 54L238 112', '#8C96A3', 6) + circ(250, 96, 6, RED))
+figure('clippers', legs(LEG, OUT, DENIM2), sneaker(424, 1286, -1, '#33303F'), sneaker(630, 1286, 1, '#33303F'), neck(500), arm(RAISED, '#33303F'), top('#33303F', LJ, 660), arm(flip(POCKET), '#33303F'), CLIPPERS)
+
+# A trotro mate's fan of cedi notes, folded long ways between the fingers.
+def note(angle, c, pale):
+    tf = f'transform="rotate({angle} 214 190)"'
+    return f'<rect x="200" y="58" width="40" height="132" rx="6" fill="{c}" {L} {tf}/><rect x="208" y="70" width="24" height="108" rx="4" fill="none" stroke="{pale}" stroke-width="5" {tf}/>'
+NOTES = ''.join(note(a, c, p) for a, c, p in ((-36, '#5B3F8C', '#B9A3DD'), (-16, '#2E6FB0', '#A9CDEE'), (4, '#3F8C4A', '#B4DDB9'), (24, '#B5522E', '#F0B9A2')))
+figure('cedi_fan', legs(LEG, OUT, GREEN), sneaker(424, 1286, -1, WHITE), sneaker(630, 1286, 1, WHITE), neck(500), NOTES, arm(flip('M650 208Q772 320 786 262Q792 220 786 180'), GOLD, CUFF), top(GOLD, JERSEY), arm(flip(HIP), GOLD, flip(CUFF)))
+
+# A phone with its screen cracked: Bra Kwame's excuse for everything.
+CRACKED = (f'<rect x="404" y="344" width="52" height="92" rx="10" fill="{BLACKISH}" {L}/><rect x="412" y="354" width="36" height="70" rx="4" fill="#9FC3E6"/>'
+           + ''.join(line(d, WHITE, 3) for d in ('M430 372L418 392L440 404L426 422', 'M430 372L446 366', 'M418 392L412 386', 'M440 404L448 412')))
+figure('cracked_phone', path('M390 170C370 60 430 30 500 30S630 60 610 170Z', '#3B4A5A'), legs(LEG, OUT, BLACKISH, 94), sneaker(424, 1286, -1, WHITE), sneaker(630, 1286, 1, WHITE), neck(500), arm(flip(POCKET), '#4C6075'), top('#4C6075', F_HOOD), arm(PHONE, '#4C6075'), CRACKED)
+
+# A teacher's pointer, aimed at the board.
+POINT = 'M350 208Q250 250 170 244'
+fn = tall(fans, 96)
+figure('pointer', sandal(440, 1288, -1), sandal(560, 1288, 1), neck(500), SKIN_TOP, limb(POINT, 52, SKIN), circ(140, 242, 28, SKIN, L), line('M150 250L22 92', INK, 20), line('M150 250L22 92', BROWN, 9), circ(24, 94, 8, WHITE, THIN),
+       fill('s', SKIRT, fn), line('M304 1200Q500 1230 696 1200', GOLD, 12), fill('k', 'M404 160Q416 258 500 264Q584 258 596 160L646 176L626 470L640 640Q500 680 360 640L374 470L354 176Z', fn), limb(flip(HIP), 52, SKIN),
+       fill('l', 'M372 164C310 130 250 190 254 282C262 344 330 350 376 316Z', fn), fill('r', 'M628 164C690 130 750 190 746 282C738 344 670 350 624 316Z', fn), line('M404 160Q416 258 500 264Q584 258 596 160', INK, 18), line('M404 160Q416 258 500 264Q584 258 596 160', GOLD, 7))

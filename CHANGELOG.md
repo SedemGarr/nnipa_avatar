@@ -1,3 +1,8 @@
+## 0.1.3
+
+- A judge's robe (`judge_robe`): black, with the white collar and bands of Ghana's courts. Standing, it raises a gavel; it comes in the wheelchair too. It's a costume: shuffles and "Pick for me" never draw it (`AvatarLook.notShuffled`), so every saved code and every seed gives the same look as before.
+- Five standing poses with props, also costumes that are never shuffled: `selfie` (Ankara bomber, phone up), `clippers` (leather jacket), `cedi_fan` (yellow jersey, a fan of cedi notes), `cracked_phone` (hoodie) and `pointer` (purple kaba, a teacher's pointer).
+
 ## 0.1.2
 
 - Shuffled avatars are always drawn in black, unless the pen colour is kept. Players can still choose another, and a seed gives the same avatar as before apart from the pen.

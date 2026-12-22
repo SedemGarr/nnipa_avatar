@@ -6,6 +6,14 @@ import { mathRandom, SeededRandom, type RandomSource } from './random.js';
 import { styleAllows, styleOwns, type AvatarStyle } from './style.js';
 import { badgeFor, isUnlocked } from './unlocks.js';
 
+const notShuffled: Partial<Record<AvatarPart, readonly string[]>> = data.notShuffled;
+
+/** Whether a shuffle may draw option `i` of `part`: costumes it never does. */
+function shuffles(part: AvatarPart, i: number): boolean {
+  const atom = atomAt(part, i);
+  return atom === null || !(notShuffled[part]?.includes(atom.name) ?? false);
+}
+
 /** A passing expression, shown instead of the avatar's own face. */
 export type AvatarMood =
   | 'neutral'
@@ -58,8 +66,11 @@ const wheelchair = 'wheelchair';
 /** The whole numbers from `from` up to, but not including, `to`. */
 const range = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => from + i);
 
+/** The poses dressed in `outfit`, leaving out costumes. */
 const posesWearing = (outfit: number) =>
-  range(1, optionCount('pose')).filter((i) => AvatarLook.outfitWornBy(i) === outfit);
+  range(1, optionCount('pose')).filter(
+    (i) => AvatarLook.outfitWornBy(i) === outfit && shuffles('pose', i),
+  );
 
 const isHijab = (head: number) => atomAt('head', head)!.name.includes('hijab');
 
@@ -223,7 +234,9 @@ export class AvatarLook {
   /** {@link wornOutfit}, or the one that's picked for you: only free ones are. */
   private get shownOutfit(): number {
     if (this.wornOutfit > 0) return this.wornOutfit;
-    const free = range(1, optionCount('outfit')).filter((i) => badgeFor('outfit', i) === null);
+    const free = range(1, optionCount('outfit')).filter(
+      (i) => badgeFor('outfit', i) === null && shuffles('outfit', i),
+    );
     const picked = free[(this.head * 7 + this.face * 3 + this.facialHair) % free.length];
     if (picked === undefined) throw new Error('Every outfit is locked, so none can be picked');
     return picked;
@@ -305,7 +318,9 @@ export class AvatarLook {
 
     const pick = (part: AvatarPart, from = 0): number => {
       if (keep.has(part)) return this[part];
-      const unlocked = range(from, optionCount(part)).filter((i) => isUnlocked(part, i, earned));
+      const unlocked = range(from, optionCount(part)).filter(
+        (i) => isUnlocked(part, i, earned) && shuffles(part, i),
+      );
       const styled = unlocked.filter((i) => styleAllows(style, part, i));
       const own = styled.filter((i) => styleOwns(style, part, i));
       // Few clothes belong to one style, so they'd hardly ever come up.

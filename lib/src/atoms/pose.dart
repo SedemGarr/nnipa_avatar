@@ -331,5 +331,41 @@ class Pose {
       imageWidth: 1000,
       imageHeight: 1300,
     ),
+    NnipaAtom(
+      name: 'judge_robe',
+      directoryName: 'pose/standing',
+      imageWidth: 1000,
+      imageHeight: 1300,
+    ),
+    NnipaAtom(
+      name: 'selfie',
+      directoryName: 'pose/standing',
+      imageWidth: 1000,
+      imageHeight: 1300,
+    ),
+    NnipaAtom(
+      name: 'clippers',
+      directoryName: 'pose/standing',
+      imageWidth: 1000,
+      imageHeight: 1300,
+    ),
+    NnipaAtom(
+      name: 'cedi_fan',
+      directoryName: 'pose/standing',
+      imageWidth: 1000,
+      imageHeight: 1300,
+    ),
+    NnipaAtom(
+      name: 'cracked_phone',
+      directoryName: 'pose/standing',
+      imageWidth: 1000,
+      imageHeight: 1300,
+    ),
+    NnipaAtom(
+      name: 'pointer',
+      directoryName: 'pose/standing',
+      imageWidth: 1000,
+      imageHeight: 1300,
+    ),
   ];
 }

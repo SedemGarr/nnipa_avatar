@@ -23,7 +23,7 @@ def chair(name, torso, legs_, shoes, arms, behind=''):
 
 def trousers_(c, w=84): return ''.join(limb(d, w, c) for d in THIGHS)
 def shorts_(c): return ''.join(limb(d, 70, SKIN) for d in THIGHS) + limb('M430 670L392 720L396 780', 96, c) + limb('M570 670L608 720L604 780', 96, c)
-def sleeves_(c, short=False, w=56): return [arm(PUSH, c, CUFF if short else None, w), arm(flip(PUSH), c, flip(CUFF) if short else None, w)]
+def sleeves_(c, short=False, w=56): return [arm(PUSH, c, CUFF if short else None, w), arm(flip(PUSH), c, CUFF if short else None, w)]
 skin_arms = [limb(PUSH, 52, SKIN), limb(flip(PUSH), 52, SKIN)]
 def dressed(name, f, front, legs_, shoes=None, short=False, sleeve=None, behind='', w=56):
     """An ordinary top, with the legs below it."""

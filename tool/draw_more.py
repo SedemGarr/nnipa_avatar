@@ -180,30 +180,64 @@ def sneaker(x, y, s, c):
 flip = lambda d: re.sub(r'(-?\d+) (-?\d+)', lambda m: f'{1000 - int(m[1])} {m[2]}', d)
 DOWN, HIP, POCKET = 'M350 208Q292 320 302 430Q304 520 322 596', 'M350 208Q236 330 250 400Q290 470 374 520', 'M350 208Q270 340 290 450Q310 560 376 610'
 UP, PHONE = 'M350 208Q232 320 222 262Q214 190 236 96', 'M350 208Q262 360 290 430Q340 470 420 420'
+def along(d, step=.05):
+    """Points down the middle of an arm drawn with M, L and Q."""
+    pts, at = [], None
+    for k, a in re.findall(r'([MLQ])([^MLQ]*)', d):
+        v = list(map(float, re.findall(r'-?[\d.]+', a)))
+        for i in range(0, len(v), 4 if k == 'Q' else 2):
+            if k == 'M': at = (v[0], v[1]); pts.append(at); continue
+            to = (v[i + 2], v[i + 3]) if k == 'Q' else (v[i], v[i + 1])
+            via = (v[i], v[i + 1]) if k == 'Q' else ((at[0] + to[0]) / 2, (at[1] + to[1]) / 2)
+            for j in range(1, round(1 / step) + 1):
+                t = j * step
+                pts.append(tuple((1 - t) ** 2 * at[q] + 2 * t * (1 - t) * via[q] + t * t * to[q] for q in (0, 1)))
+            at = to
+    return pts
+def sleeve(d, length=132, r=45, hem=53):
+    """A short sleeve on the arm [d]: round over the shoulder, along the arm
+    for [length], and flat at the hem, a little wider than the arm."""
+    pts, run, mid = along(d), 0, []
+    for p, q in zip(pts, pts[1:]):
+        gone = math.dist(p, q)
+        a = math.atan2(q[1] - p[1], q[0] - p[0])
+        mid.append((*p, a, run))
+        if run + gone >= length:
+            k = (length - run) / gone
+            mid.append((p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, a, length))
+            break
+        run += gone
+    side = lambda s: [(x - s * wide * math.sin(a), y + s * wide * math.cos(a)) for x, y, a, g in mid for wide in (r + (hem - r) * g / length,)]
+    x, y, a, _ = mid[0]
+    cap = [(x + r * math.cos(a + math.pi * (.5 + i / 8)), y + r * math.sin(a + math.pi * (.5 + i / 8))) for i in range(1, 8)]
+    return 'M' + 'L'.join(f'{round(px)} {round(py)}' for px, py in side(1)[::-1] + cap + side(-1)) + 'Z'
 def arm(d, c, short=None, w=56):
-    """Long-sleeved with a hand, or bare with a [short] sleeve."""
+    """Long-sleeved with a hand, or bare with a [short] sleeve: CUFF for one
+    that fits the arm, or a path of its own."""
     x, y = map(int, re.findall(r'(-?\d+) (-?\d+)$', d)[0])
     if short is None:
         # The hand carries on from the cuff, along the way the arm was going.
         px, py = map(int, re.findall(r'(-?\d+) (-?\d+)', d)[-2])
         q = math.hypot(x - px, y - py)
         return circ(x + 44 * (x - px) / q, y + 44 * (y - py) / q, 27, SKIN, L) + limb(d, w + 14, c)
-    return limb(d, w, SKIN) + (path(short, c) if isinstance(c, str) else clip('s' + short[1:4], short, c(short)))
-CUFF = 'M354 150C316 170 296 220 270 338L358 366L384 250Z'
+    left = d.startswith('M3')
+    if short == CUFF: short = sleeve(d)
+    return limb(d, w, SKIN) + (path(short, c) if isinstance(c, str) else clip('sl' if left else 'sr', short, c(short)))
+CUFF = 'fitted'
 LEG, OUT = 'M434 640L424 1206', 'M566 640Q600 900 630 1202'
 def legs(a, b, c, w=88): return limb(a, w, c) + limb(b, w, c) + path('M392 600H608V720L540 752H462L392 720Z', c, '')
 def figure(name, *p, d='standing', h=1300): svg(f'pose/{d}/{name}', 1000, h, *p)
 def top(f, front, b=700): return fill('t', PT(b), f) + shift(front)
 KHAKI, BLACKISH = '#C9A66B', '#2B2B3A'
 
-figure('ankara_shirt', legs(LEG, OUT, KHAKI), sandal(424, 1284, -1), sandal(630, 1284, 1), neck(500), arm(DOWN, area(diamonds), CUFF), top(area(diamonds), F_SHIRT), arm(flip(HIP), area(diamonds), flip(CUFF)))
+figure('ankara_shirt', legs(LEG, OUT, KHAKI), sandal(424, 1284, -1), sandal(630, 1284, 1), neck(500), arm(DOWN, area(diamonds), CUFF), top(area(diamonds), F_SHIRT), arm(flip(HIP), area(diamonds), CUFF))
 figure('hoodie', path('M390 170C370 60 430 30 500 30S630 60 610 170Z', '#3B4A5A'), legs(LEG, OUT, BLACKISH, 94), sneaker(424, 1286, -1, WHITE), sneaker(630, 1286, 1, WHITE), neck(500), arm(flip(POCKET), '#4C6075'), top('#4C6075', F_HOOD),
        arm(PHONE, '#4C6075'), f'<rect x="404" y="344" width="52" height="92" rx="10" fill="{BLACKISH}" {L}/>')
 shorts = limb('M434 650L428 860', 112, RED) + limb('M566 650L590 860', 112, RED) + path('M384 610H616V740H384Z', RED, '')
 figure('jersey', limb('M428 840L424 1206', 70, SKIN), limb('M588 840L612 1202', 70, SKIN), limb('M425 1040L424 1206', 76, WHITE), limb('M603 1040L612 1202', 76, WHITE), shorts,
-       sneaker(424, 1286, -1, GOLD), sneaker(612, 1286, 1, GOLD), neck(500), arm(DOWN, WHITE, CUFF), top(WHITE, F_JERSEY), arm(flip(HIP), WHITE, flip(CUFF)),
+       sneaker(424, 1286, -1, GOLD), sneaker(612, 1286, 1, GOLD), neck(500), arm(DOWN, WHITE, CUFF), top(WHITE, F_JERSEY), arm(flip(HIP), WHITE, CUFF),
        circ(800, 1226, 60, WHITE, L), poly([(800 + 24 * a, 1226 + 24 * b) for a, b in ((0, -1), (.95, -.31), (.59, .81), (-.59, .81), (-.95, -.31))], NIGHT), *[line(d, INK, 6) for d in ('M800 1202V1168', 'M823 1219L856 1208', 'M777 1219L744 1208', 'M814 1246L834 1274', 'M786 1246L766 1274')])
-figure('adinkra_tee', legs(LEG, OUT, DENIM2), sneaker(424, 1286, -1, RED), sneaker(630, 1286, 1, RED), neck(500), arm(UP, NIGHT, 'M372 146C330 160 276 220 244 268L300 342L384 270Z'), arm(flip(DOWN), NIGHT, flip(CUFF)), top(NIGHT, F_TEE), hand(236, 92, -1))
+figure('adinkra_tee', legs(LEG, OUT, DENIM2), sneaker(424, 1286, -1, RED), sneaker(630, 1286, 1, RED), neck(500), arm(UP, NIGHT, 'M372 146C330 160 276 220 244 268L300 342L384 270Z'), arm(flip(DOWN), NIGHT, CUFF), top(NIGHT, F_TEE), hand(236, 92, -1))
 figure('kaftan', legs(LEG, 'M566 640L576 1206', '#245A4C'), sandal(424, 1284, -1), sandal(576, 1284, 1), neck(500), arm(DOWN, '#2F7563', w=70), arm(flip(DOWN), '#2F7563', w=70),
        path('M448 122C400 132 360 142 336 176L330 940H670L664 176C640 142 600 132 552 122Q500 190 448 122Z', '#2F7563'), line('M350 780L346 936', INK, 8), line('M650 780L654 936', INK, 8), shift(F_KAFTAN))
 figure('denim_jacket', legs(LEG, OUT, BLACKISH, 80), sneaker(424, 1286, -1, '#E4572E'), sneaker(630, 1286, 1, '#E4572E'), neck(500), arm(POCKET, DENIM2), arm(flip(POCKET), DENIM2), top(DENIM2, F_DENIM, 660))
@@ -227,4 +261,4 @@ figure('kente_seated', STOOL, sandal(400, 984, -1), sandal(600, 984, 1), neck(50
 wheel = lambda x: f'<ellipse cx="{x}" cy="740" rx="36" ry="226" fill="none" stroke="{INK}" stroke-width="32"/><ellipse cx="{x}" cy="740" rx="36" ry="226" fill="none" stroke="#6C7A89" stroke-width="12"/>' + line(f'M{x} 520V960', '#6C7A89', 8)
 figure('wheelchair', f'<rect x="300" y="330" width="400" height="380" rx="26" fill="{BLACKISH}" {L}/>', neck(500), path('M300 660H700V750H300Z', BLACKISH), top(area(diamonds), F_SHIRT, 680),
        limb('M430 670L392 720L404 900', 84, DENIM), limb('M570 670L608 720L596 900', 84, DENIM), sneaker(404, 972, -1, WHITE), sneaker(596, 972, 1, WHITE), line('M330 982H460', '#6C7A89', 18), line('M540 982H670', '#6C7A89', 18),
-       wheel(244), wheel(756), arm('M350 208Q270 330 262 420Q262 500 280 560', area(diamonds), CUFF), arm('M650 208Q730 330 738 420Q738 500 720 560', area(diamonds), flip(CUFF)), d='sitting', h=1000)
+       wheel(244), wheel(756), arm('M350 208Q270 330 262 420Q262 500 280 560', area(diamonds), CUFF), arm('M650 208Q730 330 738 420Q738 500 720 560', area(diamonds), CUFF), d='sitting', h=1000)

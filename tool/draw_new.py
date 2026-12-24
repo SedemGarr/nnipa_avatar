@@ -193,7 +193,7 @@ def note(angle, c, pale):
     tf = f'transform="rotate({angle} 214 190)"'
     return f'<rect x="200" y="58" width="40" height="132" rx="6" fill="{c}" {L} {tf}/><rect x="208" y="70" width="24" height="108" rx="4" fill="none" stroke="{pale}" stroke-width="5" {tf}/>'
 NOTES = ''.join(note(a, c, p) for a, c, p in ((-36, '#5B3F8C', '#B9A3DD'), (-16, '#2E6FB0', '#A9CDEE'), (4, '#3F8C4A', '#B4DDB9'), (24, '#B5522E', '#F0B9A2')))
-figure('cedi_fan', legs(LEG, OUT, GREEN), sneaker(424, 1286, -1, WHITE), sneaker(630, 1286, 1, WHITE), neck(500), NOTES, arm(flip('M650 208Q772 320 786 262Q792 220 786 180'), GOLD, CUFF), top(GOLD, JERSEY), arm(flip(HIP), GOLD, flip(CUFF)))
+figure('cedi_fan', legs(LEG, OUT, GREEN), sneaker(424, 1286, -1, WHITE), sneaker(630, 1286, 1, WHITE), neck(500), NOTES, arm('M350 208L266 340Q232 388 222 330L214 196', GOLD, CUFF), top(GOLD, JERSEY), arm(flip('M350 208L246 372Q226 408 254 436L350 536'), GOLD, CUFF))
 
 # A phone with its screen cracked: Bra Kwame's excuse for everything.
 CRACKED = (f'<rect x="404" y="344" width="52" height="92" rx="10" fill="{BLACKISH}" {L}/><rect x="412" y="354" width="36" height="70" rx="4" fill="#9FC3E6"/>'
@@ -234,7 +234,7 @@ PINAFORE = band(WHITE, 8) + F_DUNG
 bust('denim_dress', TEE_STRIPES, PINAFORE, arms=ARMS)
 PINA_SKIRT = 'M372 520H628L690 850Q500 888 310 850Z'
 PINA_LINES = line('M500 540V866', '#3B6596', 7) + ''.join(circ(500, y, 9, GOLD, THIN) for y in (600, 680, 760)) + line('M324 826Q500 862 676 826', CREAM, 5) + line('M372 534H628', INK, 8)
-figure('denim_dress', DRESS_LEGS, sneaker(430, 1286, -1, RED), sneaker(606, 1286, 1, RED), neck(500), arm(DOWN, TEE_STRIPES, CUFF), top(TEE_STRIPES, PINAFORE.replace('V654', 'V540'), 560), path(PINA_SKIRT, DENIM2), PINA_LINES, arm(flip(POCKET), TEE_STRIPES, flip(CUFF)))
+figure('denim_dress', DRESS_LEGS, sneaker(430, 1286, -1, RED), sneaker(606, 1286, 1, RED), neck(500), arm(DOWN, TEE_STRIPES, CUFF), top(TEE_STRIPES, PINAFORE.replace('V654', 'V540'), 560), path(PINA_SKIRT, DENIM2), PINA_LINES, arm(flip(POCKET), TEE_STRIPES, CUFF))
 
 # Lilac, with puffed sleeves and a tiered skirt.
 LILAC, VIOLET = '#B9A3E3', '#7A5FB5'

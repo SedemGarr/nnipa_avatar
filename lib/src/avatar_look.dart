@@ -417,7 +417,10 @@ class AvatarLook {
   /// Parts a shuffle never draws: costumes, picked on purpose. They are last
   /// in their lists, so leaving them out keeps every seed's look as it was.
   static const Map<AvatarPart, Set<String>> notShuffled = {
-    AvatarPart.outfit: {'judge_robe'},
+    AvatarPart.outfit: {
+      'judge_robe', 'slip_dress', 'tennis_dress', 'denim_dress', //
+      'tiered_dress',
+    },
     AvatarPart.pose: {
       'judge_robe',
       'selfie',

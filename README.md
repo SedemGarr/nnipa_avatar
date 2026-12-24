@@ -19,7 +19,7 @@ Customisable, Ghana-inspired avatars for Flutter games. *Nnipa* is Twi for "peop
 | Faces | 42 | Smiles, side eye, heart eyes, gap tooth, glam, wise, shy, dizzy, braces, face marks |
 | Facial hair | 21 | Beards (boxed, braided, patchy), goatee, stubble, moustaches, mutton chops, grey |
 | Accessories | 37 | Krobo beads, gold collar, cowries, sunglasses, aviators, monocle, headphones, kente scarf, tasbih, tie |
-| Outfits | 58 | Kente, fugu, kaba, kaftan, boubou, Ankara shirt, bomber and blazer, hoodie, jerseys, denim, blazer, plaid, tie-dye, rain jacket, school, nurse, chef, judge's robe |
+| Outfits | 62 | Kente, fugu, kaba, kaftan, boubou, Ankara shirt, bomber and blazer, hoodie, jerseys, denim, blazer, plaid, tie-dye, rain jacket, school, nurse, chef, judge's robe, slip, tennis, denim and tiered dresses |
 | Poses | 60 | Every outfit full length, plus azonto, drumming, reading, orange seller, trophy, wheelchair, and props: a selfie, clippers, a fan of cedi notes, a cracked phone, a pointer |
 
 The close-up and the full body always wear the same clothes. A pose named after an outfit wears that one, the others (azonto, trophy, reading and so on) wear an outfit too, and picking either in the studio sets the other. The wheelchair is drawn in every outfit, so changing clothes keeps it.
@@ -93,7 +93,7 @@ Colours come from the `ColorScheme` unless you add a `NnipaTheme` to `ThemeData.
 
 The current art is generated: `python tool/draw_chair.py .` redraws all of it, overwriting any edits made to those SVGs by hand. Change the scripts in `tool/`, or stop running them for parts you take over.
 
-Adding outfits or poses can change what "Pick for me" shows for existing avatars, because it chooses from whatever is free. To add one without changing any existing look, list it in `AvatarLook.notShuffled`: shuffles and "Pick for me" then never draw it (the judge's robe and the prop poses are).
+Adding outfits or poses can change what "Pick for me" shows for existing avatars, because it chooses from whatever is free. To add one without changing any existing look, list it in `AvatarLook.notShuffled`: shuffles and "Pick for me" then never draw it (the judge's robe, the modern dresses and the prop poses are).
 
 Shuffles avoid parts that draw badly together, such as earrings on a hijab or headphones over a gele. Players can still pick them. The pairs are in `_clashes` in `avatar_look.dart`: add one when new art clashes, and `flutter test` checks that every name in it exists.
 

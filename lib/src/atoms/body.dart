@@ -355,5 +355,29 @@ class Body {
       imageWidth: 800,
       imageHeight: 640,
     ),
+    NnipaAtom(
+      name: 'slip_dress',
+      directoryName: 'body',
+      imageWidth: 800,
+      imageHeight: 640,
+    ),
+    NnipaAtom(
+      name: 'tennis_dress',
+      directoryName: 'body',
+      imageWidth: 800,
+      imageHeight: 640,
+    ),
+    NnipaAtom(
+      name: 'denim_dress',
+      directoryName: 'body',
+      imageWidth: 800,
+      imageHeight: 640,
+    ),
+    NnipaAtom(
+      name: 'tiered_dress',
+      directoryName: 'body',
+      imageWidth: 800,
+      imageHeight: 640,
+    ),
   ];
 }

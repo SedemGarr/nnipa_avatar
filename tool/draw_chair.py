@@ -95,6 +95,14 @@ chair('boubou', ([], [fill('b', 'M430 130C350 150 260 290 200 520L300 640L310 90
 bare('kente_slip', area(lambda *a: kente(*a, 70, 80)), neckline(NIGHT, 8), '', sdl, LAP_)
 seated_kaba('smock_kaba', area(SMOCK), GOLD)
 
+# The short dresses stop above the knee
+SHORT_LAP = 'M356 560H644C694 620 700 700 692 780Q500 822 308 780C300 700 306 620 356 560Z'
+short_legs = ''.join(limb(d, 62, SKIN) for d in THIGHS)
+chair('slip_dress', ([BARE_TOP, STRAPS(100)], [path('M418 208Q456 242 500 246Q544 242 582 208Q596 290 646 310L640 560C694 620 700 720 692 830Q500 872 308 830C300 720 306 620 360 560L354 310Q404 290 418 208Z', SATIN), shift(COWL), line('M380 600Q340 700 348 810', SHEEN, 10)]), short_legs, sdl, skin_arms)
+chair('tennis_dress', ([SKIN_TOP], [path(SHORT_LAP, WHITE), *[line(f'M{x} 570L{500 + (x - 500) * 1.5:.0f} 790', INK, 6, .55) for x in (400, 450, 500, 550, 600)], line('M318 762Q500 802 682 762', RED, 9), path(VF.replace('V700H344', '').replace('L350 700H650', 'L360 560H640'), WHITE), line('M362 556H638', NIGHT, 16), shift(TENNIS)]), short_legs, None, skin_arms)
+chair('denim_dress', ([], [top(TEE_STRIPES, PINAFORE.replace('V654', 'V560'), 580), path(SHORT_LAP, DENIM2), line('M320 758Q500 796 680 758', CREAM, 5), line('M500 580V800', '#3B6596', 7)]), short_legs, snk(RED), sleeves_(TEE_STRIPES, True))
+chair('tiered_dress', ([SKIN_TOP], [path(SHORT_LAP, LILAC), *[line(f'M{x} 700L{500 + (x - 500) * 1.08:.0f} 760', VIOLET, 6, .7) for x in range(350, 660, 50)], line('M304 680Q500 716 696 680', INK, 8), path(SQUARE + 'L646 176L632 460L640 570Q500 596 360 570L368 460L354 176Z', LILAC)]), short_legs, None, skin_arms + [PUFFS, TIER_NECK])
+
 outfits = {p.stem for p in (root / 'body').glob('*.svg')}
 seated_ = {p.stem for p in (root / 'pose/wheelchair').glob('*.svg')}
 assert outfits == seated_, outfits ^ seated_

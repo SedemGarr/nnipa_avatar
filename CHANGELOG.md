@@ -1,3 +1,7 @@
+## 0.1.4
+
+- Four modern dresses: a satin slip (`slip_dress`), a pleated tennis dress (`tennis_dress`), a denim pinafore over a striped tee (`denim_dress`) and a tiered one with puffed sleeves (`tiered_dress`). Each comes full length and in the wheelchair. Like the judge's robe, they are only ever picked on purpose, so every saved code and every seed gives the same look as before.
+
 ## 0.1.3
 
 - A judge's robe (`judge_robe`): black, with the white collar and bands of Ghana's courts. Standing, it raises a gavel; it comes in the wheelchair too. It's a costume: shuffles and "Pick for me" never draw it (`AvatarLook.notShuffled`), so every saved code and every seed gives the same look as before.

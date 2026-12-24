@@ -206,3 +206,43 @@ fn = tall(fans, 96)
 figure('pointer', sandal(440, 1288, -1), sandal(560, 1288, 1), neck(500), SKIN_TOP, limb(POINT, 52, SKIN), circ(140, 242, 28, SKIN, L), line('M150 250L22 92', INK, 20), line('M150 250L22 92', BROWN, 9), circ(24, 94, 8, WHITE, THIN),
        fill('s', SKIRT, fn), line('M304 1200Q500 1230 696 1200', GOLD, 12), fill('k', 'M404 160Q416 258 500 264Q584 258 596 160L646 176L626 470L640 640Q500 680 360 640L374 470L354 176Z', fn), limb(flip(HIP), 52, SKIN),
        fill('l', 'M372 164C310 130 250 190 254 282C262 344 330 350 376 316Z', fn), fill('r', 'M628 164C690 130 750 190 746 282C738 344 670 350 624 316Z', fn), line('M404 160Q416 258 500 264Q584 258 596 160', INK, 18), line('M404 160Q416 258 500 264Q584 258 596 160', GOLD, 7))
+
+# Modern dresses. No pose wears them: they stand under their own names.
+BARE_TOP = path('M448 122C400 132 360 142 336 176L376 340H624L664 176C640 142 600 132 552 122Q500 176 448 122Z', SKIN)
+DRESS_LEGS = limb('M440 700L430 1206', 60, SKIN) + limb('M560 700Q580 1000 606 1202', 60, SKIN)
+SQUARE = 'M404 160Q416 258 500 264Q584 258 596 160'
+
+# A satin slip dress, on thin straps.
+SATIN, SHEEN = '#E84C88', '#F9A8C6'
+STRAPS = lambda dx: ''.join(line(d, c, w) for d in (f'M{318 + dx} 214L{332 + dx} 134', f'M{482 + dx} 214L{468 + dx} 134') for c, w in ((INK, 20), (SATIN, 8)))
+COWL = line('M344 252Q400 300 456 252', '#B32F66', 7) + line('M326 280Q400 362 474 280', '#B32F66', 7)
+svg('body/slip_dress', 800, 640, neck(400), path(CHEST, SKIN), ARMS, STRAPS(0), path('M318 208Q356 242 400 246Q444 242 482 208Q500 306 586 346L594 660H206L214 346Q300 306 318 208Z', SATIN), COWL, line('M262 420Q250 520 262 610', SHEEN, 10))
+SLIP = 'M418 208Q456 242 500 246Q544 242 582 208Q596 290 646 310L620 520Q656 660 670 900Q500 934 330 900Q344 660 380 520L354 310Q404 290 418 208Z'
+figure('slip_dress', DRESS_LEGS, sandal(430, 1284, -1), sandal(606, 1284, 1), neck(500), BARE_TOP, limb(DOWN, 52, SKIN), STRAPS(100), path(SLIP, SATIN), shift(COWL), line('M404 600Q376 720 376 860', SHEEN, 10), line('M590 640Q612 740 616 850', '#B32F66', 7), limb(flip(HIP), 52, SKIN))
+
+# A tennis dress: white, pleated, with a striped trim.
+TENNIS = line('M318 134Q400 290 482 134', NIGHT, 12) + line('M400 216V330', INK, 6) + star(478, 330, 24, RED)
+TENNIS_CUT = 'M404 134C406 220 384 290 356 306L380 530L306 800Q500 842 694 800L620 530L644 306C616 290 594 220 596 134Q500 270 404 134Z'
+PLEATS = ''.join(line(f'M{x} 548L{500 + (x - 500) * 1.6:.0f} 806', INK, 6, .55) for x in (420, 460, 500, 540, 580))
+TRIM = line('M380 534Q500 552 620 534', NIGHT, 16) + line('M318 778Q500 818 682 778', RED, 9)
+vest('tennis_dress', WHITE, TENNIS, [DRESS_LEGS, sneaker(430, 1286, -1, WHITE), sneaker(606, 1286, 1, WHITE)], r=flip(HIP), over=True, cut=TENNIS_CUT)
+figure('tennis_dress', DRESS_LEGS, sneaker(430, 1286, -1, WHITE), sneaker(606, 1286, 1, WHITE), neck(500), SKIN_TOP, limb(DOWN, 52, SKIN), path(TENNIS_CUT, WHITE), PLEATS, TRIM, shift(TENNIS), limb(flip(HIP), 52, SKIN))
+
+# A denim pinafore over a striped tee.
+TEE_STRIPES = area(lambda *a: stripes(*a, WHITE, NIGHT, 22))
+PINAFORE = band(WHITE, 8) + F_DUNG
+bust('denim_dress', TEE_STRIPES, PINAFORE, arms=ARMS)
+PINA_SKIRT = 'M372 520H628L690 850Q500 888 310 850Z'
+PINA_LINES = line('M500 540V866', '#3B6596', 7) + ''.join(circ(500, y, 9, GOLD, THIN) for y in (600, 680, 760)) + line('M324 826Q500 862 676 826', CREAM, 5) + line('M372 534H628', INK, 8)
+figure('denim_dress', DRESS_LEGS, sneaker(430, 1286, -1, RED), sneaker(606, 1286, 1, RED), neck(500), arm(DOWN, TEE_STRIPES, CUFF), top(TEE_STRIPES, PINAFORE.replace('V654', 'V540'), 560), path(PINA_SKIRT, DENIM2), PINA_LINES, arm(flip(POCKET), TEE_STRIPES, flip(CUFF)))
+
+# Lilac, with puffed sleeves and a tiered skirt.
+LILAC, VIOLET = '#B9A3E3', '#7A5FB5'
+svg('body/tiered_dress', 800, 640, neck(400), path(CHEST, SKIN), ARMS, path(K_BODY, LILAC), path(puff(256, 1), LILAC), path(puff(544, -1), LILAC), line('M286 164Q300 262 400 270Q500 262 514 164', INK, 20), line('M286 164Q300 262 400 270Q500 262 514 164', WHITE, 8), *[line(f'M{x} 330V600', VIOLET, 6, .6) for x in (340, 380, 420, 460)])
+TIER1, TIER2 = 'M376 500H624L676 690Q500 724 324 690Z', 'M336 680H664L724 880Q500 922 276 880Z'
+TIERS = path(TIER2, LILAC) + ''.join(line(f'M{x} 730L{500 + (x - 500) * 1.12:.0f} 800', VIOLET, 6, .7) for x in range(350, 660, 50)) + path(TIER1, LILAC) + ''.join(line(f'M{x} 520L{500 + (x - 500) * 1.15:.0f} 590', VIOLET, 6, .7) for x in range(400, 610, 40))
+PUFFS = path('M372 164C310 130 250 190 254 282C262 344 330 350 376 316Z', LILAC) + path('M628 164C690 130 750 190 746 282C738 344 670 350 624 316Z', LILAC)
+TIER_TOP = path(SQUARE + 'L646 176L624 460L626 516Q500 536 374 516L376 460L354 176Z', LILAC)
+TIER_NECK = line(SQUARE, INK, 18) + line(SQUARE, WHITE, 7)
+figure('tiered_dress', DRESS_LEGS, sneaker(430, 1286, -1, WHITE), sneaker(606, 1286, 1, WHITE), neck(500), SKIN_TOP, limb(DOWN, 52, SKIN), TIERS, TIER_TOP, limb(flip(HIP), 52, SKIN), PUFFS, TIER_NECK)
+NEW['body'] += ['slip_dress', 'tennis_dress', 'denim_dress', 'tiered_dress']

@@ -30,6 +30,7 @@ enum AvatarStyle {
     AvatarPart.outfit: {
       'kaba', 'ankara_dress', 'ankara_jumpsuit', 'sundress', //
       'lace_kaba', 'kente_kaba', 'purple_kaba', 'smock_kaba', 'kente_slip',
+      'slip_dress', 'tennis_dress', 'denim_dress', 'tiered_dress',
     },
     AvatarPart.pose: {
       'kaba', 'ankara_dress', 'ankara_jumpsuit', 'sundress', //

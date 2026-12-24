@@ -1,6 +1,6 @@
 {
   "name": "nnipa-avatar",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Customisable, Ghana-inspired avatars as SVG, with short versioned codes shared with the nnipa_avatar Flutter package.",
   "keywords": [
     "avatar",

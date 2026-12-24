@@ -4,7 +4,7 @@ Customisable, Ghana-inspired avatars as SVG. *Nnipa* is Twi for "people". Built 
 
 ![A mix of shuffled avatars in traditional and modern looks](https://raw.githubusercontent.com/SedemGarr/nnipa_avatar/main/doc/preview.png)
 
-- 76 heads, 42 faces, 21 kinds of facial hair, 37 accessories, 58 outfits and 60 poses, with 8 skin tones and 6 pen colours.
+- 76 heads, 42 faces, 21 kinds of facial hair, 37 accessories, 62 outfits and 60 poses, with 8 skin tones and 6 pen colours.
 - An avatar is saved as a short code, such as `n1AgEBAQECAgEBAQ`.
 - Works in browsers and Node, with any framework or none. No dependencies.
 - Codes are shared with the [nnipa_avatar](https://github.com/SedemGarr/nnipa_avatar) Flutter package: the same code draws the same avatar in both.

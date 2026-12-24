@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Four modern dresses: a satin slip (`slip_dress`), a pleated tennis dress (`tennis_dress`), a denim pinafore over a striped tee (`denim_dress`) and a tiered one with puffed sleeves (`tiered_dress`). As in nnipa_avatar 0.1.4, each comes full length and in the wheelchair. Like the judge's robe, they are only ever picked on purpose, so every saved code and every seed gives the same look as before.
+
 ## 0.1.2
 
 - A judge's robe (`judge_robe`), as in nnipa_avatar 0.1.3. Shuffles and picked outfits never draw it, so every code and seed gives the same look as before.
